@@ -456,7 +456,7 @@ panel {
 }
 
 /* --------------------------------------------------------------------------
-   14 | Progress bars - indeterminate shimmer stays amber
+   14 | Progress bars - indeterminate shimmer stays amber, send bar fits
    The send dialog (#dialog.progress), the shutdown dialog and the status
    bar meter fill from --selected-item-color, amber through block 5. While
    the state is indeterminate ("Copying message to Sent folder"),
@@ -465,7 +465,19 @@ panel {
    by a white highlight running from 0 to 35%: the troughs show the plain
    accent, the peaks a lighter amber. Pattern and size match the original,
    so Thunderbird's background-position animation runs unchanged.
+   In the send dialog, the right-hand column (status text above, bar
+   below) is a flex item with the default min-width: auto, so it never
+   gets narrower than the full status text. A long status, such as the
+   German "Nachricht wird in Ordner Gesendete Elemente kopiert...", pushes
+   the column past the window edge, and the bar stretches with it until
+   the status gets shorter again. With min-width: 0 the column keeps to
+   the window, and the label, which has crop, ends in an ellipsis
+   (sendProgress.xhtml, toolkit xul.css).
    -------------------------------------------------------------------------- */
+#sendProgress > hbox > vbox[flex] {
+  min-width: 0 !important;
+}
+
 @media (prefers-color-scheme: dark) {
   #dialog\.progress:indeterminate::-moz-progress-bar,
   #shutdown_progressmeter:indeterminate::-moz-progress-bar,
