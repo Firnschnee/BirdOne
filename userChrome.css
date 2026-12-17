@@ -120,9 +120,13 @@
    Three greys bypass both families and are rescaled by the same rule:
    the toolkit's --input-background-color (#42414d -> #48423f), the
    system color Field (#2b2a33 -> #2c2c2b), which the compose window's
-   To/Cc and Subject fields paint directly (messengercompose.css), as do
-   the .themeableSearchBox fields, among them the address field of
-   content tabs such as an opened PDF (searchBox.css), and the
+   To/Cc and Subject fields paint directly (messengercompose.css), as does
+   the suggestion list that drops down below them while typing an address
+   (twice: the autocomplete panel through --panel-background-color,
+   toolkit autocomplete.css, and the richlistbox inside it, toolkit
+   richlistbox.css), as do the .themeableSearchBox fields, among them
+   the address field of content tabs such as an opened PDF
+   (searchBox.css), and the
    system color -moz-Dialog (#23222b -> #242424), the background of the
    prompt windows such as "Save message?" when closing a draft (toolkit
    commonDialog.xhtml) and of the themeable dialogs such as the send
@@ -207,8 +211,13 @@
   #MsgHeadersToolbar .address-container,
   #msgSubject,
   .themeableSearchBox,
+  .autocomplete-richlistbox,
   :is(treecol, .tree-columnpicker-button) {
     background-color: #2c2c2b !important;
+  }
+
+  panel:is([type="autocomplete-richlistbox"], [is="autocomplete-richlistbox-popup"]) {
+    --panel-background-color: #2c2c2b !important;
   }
 
   :is(treecol, .tree-columnpicker-button):hover {
