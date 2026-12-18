@@ -1,6 +1,6 @@
 /*==============================================================================================*
 
-  BirdOne 2.1.9 – Companion sheet for message content
+  BirdOne 2.1.10 – Companion sheet for message content
   https://github.com/Firnschnee/BirdOne
   Carries the palette into the mail body, compose editor, settings page and its dialogs (content documents), which userChrome.css cannot reach.
   Tested: Thunderbird 160 (Supernova UI, 115+)
@@ -52,6 +52,7 @@
       --color-text-disabled-dark: #7e7166 !important;
       --color-neutral-200: light-dark(#d9d9de, #554d49) !important;
       --input-background-color: #48423f !important;
+      --toolbar-field-background-color-focus: #48423f !important;
     }
   }
 }

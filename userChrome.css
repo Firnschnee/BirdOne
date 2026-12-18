@@ -1,6 +1,6 @@
 /*==============================================================================================*
 
-  BirdOne 2.1.9 – A one-line layout for Thunderbird
+  BirdOne 2.1.10 – A one-line layout for Thunderbird
   https://github.com/Firnschnee/BirdOne
   Concept inspired by @NeroWolfe75's one-line experiment
   Tested: Thunderbird 160 (Supernova UI, 115+)
@@ -118,7 +118,11 @@
      gray-40      #a1a1aa   #b1a28b       border-intense alias zinc)
 
    Three greys bypass both families and are rescaled by the same rule:
-   the toolkit's --input-background-color (#42414d -> #48423f), the
+   the toolkit's --input-background-color (#42414d -> #48423f), which the
+   toolkit also gives --toolbar-field-background-color-focus, the surface
+   of a focused field such as the find bar's search field in the message
+   (findbar.css) and of the attachment reminder bar in the compose window
+   (messengercompose.css), the
    system color Field (#2b2a33 -> #2c2c2b), which the compose window's
    To/Cc and Subject fields paint directly (messengercompose.css), as does
    the suggestion list that drops down below them while typing an address
@@ -205,6 +209,7 @@
     --color-text-disabled-dark: #7e7166 !important;
     --color-neutral-200: light-dark(#d9d9de, #554d49) !important;
     --input-background-color: #48423f !important;
+    --toolbar-field-background-color-focus: #48423f !important;
     --viewMonthWeekLabelBackground: var(--color-gray-60) !important;
   }
 
