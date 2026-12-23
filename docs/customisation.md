@@ -34,8 +34,8 @@ Block 12 moves the attachment panel above the message body. Set
 don't want the panel moved at all, comment the block out.
 
 The responsive breakpoint (850px) is hard-coded because media queries
-can't read CSS variables. To change it, adjust both `@media (min-width: 850px)`
-values in the file.
+can't read CSS variables. To change it, adjust the `@media (min-width: 850px)`
+value in block 2-3.
 
 ## Palette
 
@@ -48,8 +48,9 @@ Thunderbird draws. The block lists the native and the new values side by side.
 
 To retheme, change the values in block 4 and the same values in
 `userContent.css` (block 1). Content documents can't read variables from
-`userChrome.css`, so both files carry their own copy. The accent in
-`userContent.css` (block 2) is a hex copy for the same reason.
+`userChrome.css`, so both files carry their own copy. For the same
+reason `--birdone-accent` and `--birdone-accent-text` are defined a second time
+at the top of `userContent.css`: to change the accent, change it in both files.
 
 The palette only applies in dark mode. In light mode Thunderbird uses the same
 tokens for text colours, so BirdOne leaves them alone and only the amber accent

@@ -3,14 +3,25 @@
   BirdOne 2.1.10 – Companion sheet for message content
   https://github.com/Firnschnee/BirdOne
   Carries the palette into the mail body, compose editor, settings page and its dialogs (content documents), which userChrome.css cannot reach.
-  Tested: Thunderbird 160 (Supernova UI, 115+)
+  Tested: Thunderbird 160 (Supernova UI, 128+)
   MIT License
 
   Companion to block 4 of userChrome.css: the same grey values, applied
   to Thunderbird's own content documents. Content documents cannot read
-  chrome variables, hence hex here - when adjusting, change both files.
+  chrome variables, hence own copies here - when adjusting, change both files.
 
 *==============================================================================================*/
+
+/* --------------------------------------------------------------------------
+   0 | Variables
+   Copies of the two accent variables in userChrome.css block 1. Not
+   scoped to Thunderbird's documents, because the PDF viewer (block 4)
+   carries the PDF's own URL. Web pages do not read these names.
+   -------------------------------------------------------------------------- */
+:root {
+  --birdone-accent: #fabd2f;      /* Accent color */
+  --birdone-accent-text: #282828; /* Text on accent surfaces */
+}
 
 /* --------------------------------------------------------------------------
    1 | Palette - Thunderbird's dark greys in FoxOne's tone
@@ -95,29 +106,29 @@
   url-prefix("mailbox:"), url-prefix("news:"), url-prefix("snews:"),
   url-prefix("nntp:"), url-prefix("ews:") {
   :root {
-    --selected-item-color: #fabd2f !important;
-    --selected-item-text-color: #282828 !important;
-    --color-accent-primary: #fabd2f !important;
-    --color-accent-primary-hover: color-mix(in srgb, #fabd2f 80%, black) !important;
-    --color-accent-primary-active: color-mix(in srgb, #fabd2f 70%, black) !important;
-    --color-accent-primary-selected: #fabd2f !important;
-    --button-text-color-primary: #282828 !important;
-    --button-text-color-primary-hover: #282828 !important;
-    --button-text-color-primary-active: #282828 !important;
-    --text-color-accent-primary-selected: #282828 !important;
-    accent-color: #fabd2f !important;
+    --selected-item-color: var(--birdone-accent) !important;
+    --selected-item-text-color: var(--birdone-accent-text) !important;
+    --color-accent-primary: var(--birdone-accent) !important;
+    --color-accent-primary-hover: color-mix(in srgb, var(--birdone-accent) 80%, black) !important;
+    --color-accent-primary-active: color-mix(in srgb, var(--birdone-accent) 70%, black) !important;
+    --color-accent-primary-selected: var(--birdone-accent) !important;
+    --button-text-color-primary: var(--birdone-accent-text) !important;
+    --button-text-color-primary-hover: var(--birdone-accent-text) !important;
+    --button-text-color-primary-active: var(--birdone-accent-text) !important;
+    --text-color-accent-primary-selected: var(--birdone-accent-text) !important;
+    accent-color: var(--birdone-accent) !important;
   }
 
   treechildren::-moz-tree-row(selected, focus) {
-    background-color: #fabd2f !important;
+    background-color: var(--birdone-accent) !important;
   }
   treechildren::-moz-tree-row(current, focus) {
-    outline-color: #fabd2f !important;
+    outline-color: var(--birdone-accent) !important;
   }
   treechildren::-moz-tree-image(selected, focus),
   treechildren::-moz-tree-twisty(selected, focus),
   treechildren::-moz-tree-cell-text(selected, focus) {
-    color: #282828 !important;
+    color: var(--birdone-accent-text) !important;
   }
 }
 
@@ -149,7 +160,10 @@
    dark mode, no token, hence a direct rule. The value is that grey run
    through the same lightness rule as the palette. url-prefix instead of
    url because the editor loads with src="about:blank?"
-   (messengercompose.xhtml), which an exact match misses.
+   (messengercompose.xhtml), which an exact match misses. The prefix must
+   not be narrowed to "about:blank?" either: the calendar's description
+   fields load plain about:blank and take the same editorContent.css
+   (calendar-item-iframe.js, calendar-task-view.js).
    -------------------------------------------------------------------------- */
 @-moz-document url-prefix("about:blank") {
   @media (prefers-color-scheme: dark) {
@@ -181,32 +195,32 @@
    both color schemes like block 2, greys dark mode only.
    -------------------------------------------------------------------------- */
 html[mozdisallowselectionprint] {
-  --color-accent-primary: #fabd2f !important;
-  --color-accent-primary-hover: color-mix(in srgb, #fabd2f 80%, black) !important;
-  --color-accent-primary-active: color-mix(in srgb, #fabd2f 70%, black) !important;
-  --color-accent-primary-selected: #fabd2f !important;
-  --focus-outline-color: #fabd2f !important;
-  --link-color: #fabd2f !important;
-  --link-color-hover: color-mix(in srgb, #fabd2f 80%, black) !important;
-  --button-background-color-primary: #fabd2f !important;
-  --button-background-color-primary-hover: color-mix(in srgb, #fabd2f 80%, black) !important;
-  --button-background-color-primary-active: color-mix(in srgb, #fabd2f 70%, black) !important;
-  --button-text-color-primary: #282828 !important;
-  --outline-color: #fabd2f !important;
-  --progressBar-color: #fabd2f !important;
-  accent-color: #fabd2f !important;
+  --color-accent-primary: var(--birdone-accent) !important;
+  --color-accent-primary-hover: color-mix(in srgb, var(--birdone-accent) 80%, black) !important;
+  --color-accent-primary-active: color-mix(in srgb, var(--birdone-accent) 70%, black) !important;
+  --color-accent-primary-selected: var(--birdone-accent) !important;
+  --focus-outline-color: var(--birdone-accent) !important;
+  --link-color: var(--birdone-accent) !important;
+  --link-color-hover: color-mix(in srgb, var(--birdone-accent) 80%, black) !important;
+  --button-background-color-primary: var(--birdone-accent) !important;
+  --button-background-color-primary-hover: color-mix(in srgb, var(--birdone-accent) 80%, black) !important;
+  --button-background-color-primary-active: color-mix(in srgb, var(--birdone-accent) 70%, black) !important;
+  --button-text-color-primary: var(--birdone-accent-text) !important;
+  --outline-color: var(--birdone-accent) !important;
+  --progressBar-color: var(--birdone-accent) !important;
+  accent-color: var(--birdone-accent) !important;
 }
 
 /* Text selection: the text layer is transparent text over the rendered
    page, so the fill must stay translucent, like the original. Find bar
    matches: magenta and green natively, amber in two strengths here. */
 html[mozdisallowselectionprint] .textLayer ::selection {
-  background: color-mix(in srgb, #fabd2f, transparent 50%) !important;
+  background: color-mix(in srgb, var(--birdone-accent), transparent 50%) !important;
 }
 
 html[mozdisallowselectionprint] .textLayer .highlight {
-  --highlight-bg-color: color-mix(in srgb, #fabd2f, transparent 75%) !important;
-  --highlight-selected-bg-color: color-mix(in srgb, #fabd2f, transparent 50%) !important;
+  --highlight-bg-color: color-mix(in srgb, var(--birdone-accent), transparent 75%) !important;
+  --highlight-selected-bg-color: color-mix(in srgb, var(--birdone-accent), transparent 50%) !important;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -232,7 +246,7 @@ html[mozdisallowselectionprint] .textLayer .highlight {
     --scrollbar-color: #86786b !important;
     --scrollbar-bg-color: #242424 !important;
     --progressBar-bg-color: #292929 !important;
-    --progressBar-blend-color: color-mix(in srgb, #fabd2f 40%, #292929) !important;
+    --progressBar-blend-color: color-mix(in srgb, var(--birdone-accent) 40%, #292929) !important;
   }
 
   /* Thumbnail sidebar */
@@ -242,9 +256,9 @@ html[mozdisallowselectionprint] .textLayer .highlight {
     --image-border-color: #3f3a38 !important;
     --image-hover-border-color: #d0c0ab !important;
     --image-page-number-bg: #48423f !important;
-    --image-current-page-number-fg: #282828 !important;
-    --status-undo-bg: rgb(250 189 47 / 0.08) !important;
-    --image-dragging-placeholder-bg: rgb(250 189 47 / 0.08) !important;
+    --image-current-page-number-fg: var(--birdone-accent-text) !important;
+    --status-undo-bg: color-mix(in srgb, var(--birdone-accent) 8%, transparent) !important;
+    --image-dragging-placeholder-bg: color-mix(in srgb, var(--birdone-accent) 8%, transparent) !important;
   }
 
   /* Dialogs: password, document properties, alt text */
@@ -265,7 +279,7 @@ html[mozdisallowselectionprint] .textLayer .highlight {
      dark amber-brown of the "New Message" button here */
   html[mozdisallowselectionprint] #editorUndoBar {
     --message-bar-bg-color: #4b4431 !important;
-    --message-bar-icon-color: #fabd2f !important;
+    --message-bar-icon-color: var(--birdone-accent) !important;
   }
 
   /* Comments on annotations */
@@ -278,15 +292,15 @@ html[mozdisallowselectionprint] .textLayer .highlight {
     --button-comment-hover-bg: #5b534d !important;
     --button-comment-active-bg: #655c54 !important;
     --comment-count-bg-color: #4b4431 !important;
-    --comment-indicator-active-fg-color: #fabd2f !important;
+    --comment-indicator-active-fg-color: var(--birdone-accent) !important;
   }
 
   html[mozdisallowselectionprint] .annotationCommentButton {
-    --comment-button-active-bg: #fabd2f !important;
+    --comment-button-active-bg: var(--birdone-accent) !important;
     --comment-button-focus-border-color: #3f3a38 !important;
   }
 
   html[mozdisallowselectionprint] .colorPicker {
-    --selected-outline-color: #fabd2f !important;
+    --selected-outline-color: var(--birdone-accent) !important;
   }
 }

@@ -3,7 +3,7 @@
   BirdOne 2.1.10 – A one-line layout for Thunderbird
   https://github.com/Firnschnee/BirdOne
   Concept inspired by @NeroWolfe75's one-line experiment
-  Tested: Thunderbird 160 (Supernova UI, 115+)
+  Tested: Thunderbird 160 (Supernova UI, 128+)
   MIT License
 
   Layout plus palette: tabs and toolbar share one row (blocks 2-3),
@@ -31,9 +31,8 @@
 }
 
 /* --------------------------------------------------------------------------
-   2 | One-line mechanics
+   2-3 | One-line mechanics and row surroundings
    Breakpoint hard-coded: below 850px the normal two-row layout applies.
-   To change it, adjust both @media values (here and in block 3).
    Only applies while the tab bar is visible - with mail.tabs.autoHide
    and a single tab, #tabs-toolbar collapses and the toolbar stays
    at full width.
@@ -74,13 +73,7 @@
     flex: auto !important;
     min-width: 0 !important;
   }
-}
 
-/* --------------------------------------------------------------------------
-   3 | Row surroundings
-   Breakpoint must match the value in block 2.
-   -------------------------------------------------------------------------- */
-@media (min-width: 850px) {
   /* One surface instead of two bars */
   #tabs-toolbar,
   #unifiedToolbar {
@@ -322,14 +315,18 @@ menubar > menu[open] {
    digits are unreadable on amber, so the badge takes the accent ink -
    except on a collapsed parent, where Thunderbird draws the badge as an
    outline with accent-coloured digits. The focused selection is amber
-   itself: there name and badge are inverted so they stay visible. */
+   itself: there name and badge are inverted so they stay visible.
+   In light mode amber on the near-white pane reads at about 1.6:1, so
+   name and badge take a dark shade mixed from the accent (about 6.7:1),
+   and the badge digits turn white. */
 :root {
-  --new-folder-color: var(--birdone-accent) !important;
-  --folderpane-unread-new-count-background: var(--birdone-accent) !important;
+  --birdone-new-mail: light-dark(color-mix(in srgb, var(--birdone-accent) 45%, black), var(--birdone-accent));
+  --new-folder-color: var(--birdone-new-mail) !important;
+  --folderpane-unread-new-count-background: var(--birdone-new-mail) !important;
 }
 
 li.new-messages:not(.children.collapsed:has(ul > .new-messages)) > .container > .unread-count {
-  color: var(--birdone-accent-text) !important;
+  color: light-dark(white, var(--birdone-accent-text)) !important;
 }
 
 #folderTree:focus-within li.selected.new-messages > .container > .name {
@@ -704,6 +701,13 @@ panel {
   transition:
     transform 140ms ease-out,
     opacity 100ms ease-out !important;
+}
+
+/* Animation effects switched off in Windows: the X appears without sliding */
+@media (prefers-reduced-motion: reduce) {
+  #tabmail-tabs .tabmail-tab:not(:first-child) .tab-close-button {
+    transition: none !important;
+  }
 }
 
 #tabmail-tabs .tabmail-tab:not(:first-child):hover .tab-close-button {
