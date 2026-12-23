@@ -269,8 +269,12 @@ html[mozdisallowselectionprint] .textLayer .highlight {
     --input-text-bg-color: #48423f !important;
   }
 
-  /* Floating editor toolbar under a selection or a selected annotation */
+  /* Floating editor toolbar under a selection or a selected annotation.
+     Under a selection it sits in the text layer, which pdf.js pins to
+     color-scheme: only light, so its icons came out dark blue (#2e2e56)
+     on the dark surface. Set to dark, every light-dark() in it follows. */
   html[mozdisallowselectionprint] .editToolbar {
+    color-scheme: dark !important;
     --editor-toolbar-bg-color: #2c2c2b !important;
     --editor-toolbar-hover-bg-color: #5b534d !important;
   }
