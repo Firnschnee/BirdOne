@@ -65,6 +65,13 @@
       --input-background-color: #48423f !important;
       --toolbar-field-background-color-focus: #48423f !important;
     }
+
+    /* Tooltips of the settings page and its dialogs, see userChrome.css block 4 */
+    @media not (prefers-contrast) {
+      tooltip {
+        background-color: #2c2c2b !important;
+      }
+    }
   }
 }
 

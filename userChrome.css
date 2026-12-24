@@ -178,6 +178,10 @@
    drawing, which paints the glyph only. Without the native appearance the
    widgets lose Gecko's focus ring, so :focus-visible draws an amber one.
 
+   Tooltips carry Field's native grey as a fixed value (#2b2a33, toolkit
+   xul.css, Windows only) and take its rescaled one. With a high contrast
+   setting Thunderbird draws them in system colors, that stays.
+
    Dark mode only: in light mode the same tokens carry text colors. The
    mail body, compose editor and settings page are content documents and
    get the same values from userContent.css - when adjusting, change both.
@@ -228,6 +232,12 @@
 
   #unifinder-search-results-tree {
     background-color: var(--layout-background-0) !important;
+  }
+
+  @media not (prefers-contrast) {
+    tooltip {
+      background-color: #2c2c2b !important;
+    }
   }
 
   #commonDialogWindow,
