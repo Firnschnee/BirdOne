@@ -505,6 +505,12 @@ panel {
   min-height: 0 !important;
 }
 
+/* Content tabs (an opened PDF, a web page) get the find bar above the page
+   as well. specialTabs.js appends it behind the <stack> that holds the
+   browser; the address toolbar and any notification keep the implicit 0. */
+.contentTabInstance > findbar { order: 1 !important; }
+.contentTabInstance > stack   { order: 2 !important; }
+
 /* --------------------------------------------------------------------------
    13 | Compose window - Tab from Subject straight into the body
    Since the splitters became keyboard-resizable, pane-splitter.js gives
